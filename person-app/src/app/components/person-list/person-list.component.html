@@ -1,0 +1,47 @@
+<div class="container">
+  <div class="header">
+    <h1>People Management</h1>
+    <a routerLink="/add" class="btn btn-primary">
+      <span class="icon">+</span> Add New Person
+    </a>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && people.length === 0 && !error" class="empty-state">
+    <p>No people found. Add your first person!</p>
+  </div>
+
+  <div *ngIf="!loading && people.length > 0" class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Mobile Number</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let person of people">
+          <td>{{ person.name }}</td>
+          <td>{{ person.age }}</td>
+          <td>{{ person.gender }}</td>
+          <td>{{ person.mobileNumber }}</td>
+          <td class="actions">
+            <a [routerLink]="['/edit', person._id]" class="btn btn-edit">Edit</a>
+            <button (click)="deletePerson(person._id!)" class="btn btn-delete">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
